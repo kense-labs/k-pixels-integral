@@ -17,5 +17,12 @@ fn main() {
 
     let full = pixels_integral::prefix_area(g[..], 0, 0, 3, 3);
     assert(full.ok && full.area_sum == 136 && full.pixel_count == 16);
+    assert(pixels_integral::integral_diagnostic(0) == "ok");
+    assert(pixels_integral::integral_diagnostic(1) == "invalid_grid_length");
+    assert(pixels_integral::integral_diagnostic(2) == "invalid_query_rect");
+    assert(pixels_integral::integral_diagnostic(99) == "unknown_error");
+    let cov_s: i64[2] = [1, 2];
+    let cov_e1 = pixels_integral::prefix_area(cov_s[..], 0, 0, 1, 1);
+    assert(!cov_e1.ok && cov_e1.rc == 1);
     print("E2E OK");
 }

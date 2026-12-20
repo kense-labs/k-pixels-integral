@@ -1,4 +1,4 @@
-namespace core;
+namespace pixels_integral_core;
 
 import std;
 

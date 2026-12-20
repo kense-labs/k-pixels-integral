@@ -1,7 +1,7 @@
 namespace pixels_integral;
 
 import std;
-import .internal.core;
+import .internal.pixels_integral_core;
 
 struct IntegralResult {
     ok:          bool = false,
@@ -24,8 +24,8 @@ fn prefix_area(grid: const i64[:], x1: i64, y1: i64, x2: i64, y2: i64) -> Integr
     if x1 < 0 || y1 < 0 || x2 >= 4 || y2 >= 4 || x2 < x1 || y2 < y1 {
         return IntegralResult { ok: false, rc: 2, .. };
     }
-    let sat = core::build_sat_4x4(grid);
-    let total = core::query_sat_4x4(sat[..], x1, y1, x2, y2);
+    let sat = pixels_integral_core::build_sat_4x4(grid);
+    let total = pixels_integral_core::query_sat_4x4(sat[..], x1, y1, x2, y2);
     let cnt = (x2 - x1 + 1) * (y2 - y1 + 1);
     return IntegralResult { ok: true, rc: 0, area_sum: total, pixel_count: cnt };
 }

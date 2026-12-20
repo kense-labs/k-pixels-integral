@@ -1,6 +1,6 @@
 # k-pixels-integral
 
-K1436 · 积分图生成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1436 · 积分图生成 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 二维积分图(Summed-Area Table)生成器，构建前缀和表并以 O(1) 容斥公式查询任意子矩形面积和。
 
@@ -11,7 +11,7 @@ K1436 · 积分图生成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import pixels_integral;`：
 
 ```sh
-k add kense-labs/k-pixels-integral --version "^0.1.0"
+k add kense-labs/k-pixels-integral --version "^0.1.1"
 k lock
 k audit
 ```

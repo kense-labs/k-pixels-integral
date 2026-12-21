@@ -10,14 +10,14 @@ struct IntegralResult {
     pixel_count: i64  = 0,
 }
 
-fn integral_diagnostic(rc: i64) -> const u8[:] {
+inline fn integral_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_grid_length"; }
     if rc == 2 { return "invalid_query_rect"; }
     return "unknown_error";
 }
 
-fn prefix_area(grid: const i64[:], x1: i64, y1: i64, x2: i64, y2: i64) -> IntegralResult {
+inline fn prefix_area(grid: const i64[:], x1: i64, y1: i64, x2: i64, y2: i64) -> IntegralResult {
     if grid.len != 16 {
         return IntegralResult { ok: false, rc: 1, .. };
     }
@@ -25,7 +25,7 @@ fn prefix_area(grid: const i64[:], x1: i64, y1: i64, x2: i64, y2: i64) -> Integr
         return IntegralResult { ok: false, rc: 2, .. };
     }
     let sat = pixels_integral_core::build_sat_4x4(grid);
-    let total = pixels_integral_core::query_sat_4x4(sat[..], x1, y1, x2, y2);
+    let total = pixels_integral_core::query_sat_4x4(sat, x1, y1, x2, y2);
     let cnt = (x2 - x1 + 1) * (y2 - y1 + 1);
     return IntegralResult { ok: true, rc: 0, area_sum: total, pixel_count: cnt };
 }
